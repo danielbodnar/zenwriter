@@ -1,0 +1,351 @@
+@import "tailwindcss";
+
+@theme {
+  /* Zen Writer Color Palette - Based on zinc with warm undertones */
+  --color-background: oklch(0.985 0.002 75);
+  --color-foreground: oklch(0.145 0.005 75);
+  
+  --color-card: oklch(0.985 0.002 75);
+  --color-card-foreground: oklch(0.145 0.005 75);
+  
+  --color-popover: oklch(0.985 0.002 75);
+  --color-popover-foreground: oklch(0.145 0.005 75);
+  
+  --color-primary: oklch(0.205 0.005 75);
+  --color-primary-foreground: oklch(0.985 0.002 75);
+  
+  --color-secondary: oklch(0.925 0.003 75);
+  --color-secondary-foreground: oklch(0.205 0.005 75);
+  
+  --color-muted: oklch(0.925 0.003 75);
+  --color-muted-foreground: oklch(0.555 0.01 75);
+  
+  --color-accent: oklch(0.925 0.003 75);
+  --color-accent-foreground: oklch(0.205 0.005 75);
+  
+  --color-destructive: oklch(0.577 0.245 27.325);
+  --color-destructive-foreground: oklch(0.985 0.002 75);
+  
+  --color-border: oklch(0.87 0.005 75);
+  --color-input: oklch(0.87 0.005 75);
+  --color-ring: oklch(0.555 0.01 75);
+  
+  /* AI/Ghost text colors */
+  --color-ghost: oklch(0.65 0.01 75);
+  --color-ai-accent: oklch(0.65 0.15 250);
+  
+  --radius: 0.5rem;
+  
+  /* Typography - Zen aesthetic */
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
+  
+  /* Custom animations */
+  --animate-ghost-fade: ghost-fade 0.4s ease-out forwards;
+  --animate-typing-cursor: typing-cursor 1s ease-in-out infinite;
+  --animate-slide-in-right: slide-in-right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-typing-dot: typing-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes ghost-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typing-cursor {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-right {
+  0% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  /* Focus visible styles */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  @theme {
+    --color-background: oklch(0.145 0.005 75);
+    --color-foreground: oklch(0.985 0.002 75);
+    
+    --color-card: oklch(0.145 0.005 75);
+    --color-card-foreground: oklch(0.985 0.002 75);
+    
+    --color-popover: oklch(0.145 0.005 75);
+    --color-popover-foreground: oklch(0.985 0.002 75);
+    
+    --color-primary: oklch(0.985 0.002 75);
+    --color-primary-foreground: oklch(0.205 0.005 75);
+    
+    --color-secondary: oklch(0.265 0.005 75);
+    --color-secondary-foreground: oklch(0.985 0.002 75);
+    
+    --color-muted: oklch(0.265 0.005 75);
+    --color-muted-foreground: oklch(0.715 0.01 75);
+    
+    --color-accent: oklch(0.265 0.005 75);
+    --color-accent-foreground: oklch(0.985 0.002 75);
+    
+    --color-destructive: oklch(0.704 0.191 22.216);
+    --color-destructive-foreground: oklch(0.985 0.002 75);
+    
+    --color-border: oklch(0.265 0.005 75);
+    --color-input: oklch(0.265 0.005 75);
+    --color-ring: oklch(0.715 0.01 75);
+    
+    --color-ghost: oklch(0.5 0.01 75);
+    --color-ai-accent: oklch(0.7 0.12 250);
+  }
+}
+
+/* Prose styles for editor content */
+.prose-zen {
+  @apply text-foreground leading-relaxed;
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-semibold tracking-tight;
+  }
+  
+  h1 { @apply text-3xl mt-8 mb-4; }
+  h2 { @apply text-2xl mt-6 mb-3; }
+  h3 { @apply text-xl mt-4 mb-2; }
+  
+  p {
+    @apply my-4;
+  }
+  
+  a {
+    @apply text-primary underline underline-offset-2 hover:text-primary/80;
+  }
+  
+  ul, ol {
+    @apply my-4 pl-6;
+  }
+  
+  ul { @apply list-disc; }
+  ol { @apply list-decimal; }
+  
+  li {
+    @apply my-1;
+  }
+  
+  blockquote {
+    @apply border-l-4 border-border pl-4 italic text-muted-foreground my-4;
+  }
+  
+  code {
+    @apply font-mono text-sm bg-muted px-1.5 py-0.5 rounded;
+  }
+  
+  pre {
+    @apply bg-muted p-4 rounded-lg overflow-x-auto my-4;
+  }
+  
+  pre code {
+    @apply bg-transparent p-0;
+  }
+  
+  hr {
+    @apply border-border my-8;
+  }
+}
+
+/* Ghost text styles with animation */
+.ghost-text {
+  @apply text-ghost pointer-events-none select-none;
+  animation: ghost-fade 0.4s ease-out forwards;
+}
+
+/* Typing cursor animation */
+.typing-cursor::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background-color: currentColor;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  animation: typing-cursor 1s ease-in-out infinite;
+}
+
+/* Selection highlight styles */
+::selection {
+  background-color: oklch(0.65 0.15 250 / 0.25);
+  color: inherit;
+}
+
+.ProseMirror ::selection {
+  background-color: oklch(0.65 0.15 250 / 0.3);
+}
+
+/* Focus mode - dim non-active paragraphs */
+.focus-mode .ProseMirror > * {
+  opacity: 0.35;
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.focus-mode .ProseMirror > .focus-active,
+.focus-mode .ProseMirror > *:hover {
+  opacity: 1;
+}
+
+.focus-mode .ProseMirror > .focus-active {
+  transform: scale(1.005);
+}
+
+/* Zen mode - ultra minimal with smooth transitions */
+.zen-mode {
+  .toolbar { 
+    @apply opacity-0 pointer-events-none;
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    transform: translateY(-100%);
+  }
+  
+  .toolbar:hover,
+  .toolbar:focus-within { 
+    @apply opacity-100 pointer-events-auto;
+    transform: translateY(0);
+  }
+  
+  /* Center content in zen mode */
+  .editor-content {
+    @apply flex items-start justify-center;
+    padding-top: 15vh;
+    transition: padding 0.4s ease-out;
+  }
+}
+
+/* Non-zen mode editor content */
+:not(.zen-mode) .editor-content {
+  transition: padding 0.4s ease-out;
+}
+
+/* AI Sidebar slide-in animation */
+.ai-sidebar-enter {
+  animation: slide-in-right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Chat message animations */
+.chat-message-enter {
+  animation: fade-up 0.3s ease-out forwards;
+}
+
+/* Typing indicator dots */
+.typing-dot {
+  animation: typing-dot 1.4s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Word count display */
+.word-count {
+  @apply text-xs text-muted-foreground tabular-nums;
+  transition: opacity 0.2s ease-out;
+}
+
+.word-count:hover {
+  @apply text-foreground;
+}
+
+/* Keyboard shortcuts overlay */
+.shortcuts-overlay {
+  backdrop-filter: blur(8px);
+}
+
+.shortcut-key {
+  @apply inline-flex items-center justify-center min-w-[24px] h-6 px-1.5 text-xs font-medium;
+  @apply bg-muted border border-border rounded shadow-sm;
+}
+
+.shortcut-key-combo {
+  @apply flex items-center gap-1;
+}
+
+/* Smooth scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.7 0.01 75 / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.6 0.01 75 / 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.4 0.01 75 / 0.3);
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.5 0.01 75 / 0.5);
+  }
+}
