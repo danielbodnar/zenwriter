@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "zen-writer",
+  "productName": "Zen Writer",
   "version": "0.1.0",
   "identifier": "com.zenwriter.app",
   "build": {
@@ -12,13 +12,23 @@
   "app": {
     "windows": [
       {
-        "title": "zen-writer",
-        "width": 800,
-        "height": 600
+        "label": "main",
+        "title": "Zen Writer",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 600,
+        "minHeight": 400,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": true,
+        "transparent": false,
+        "center": true,
+        "focus": true
       }
     ],
     "security": {
-      "csp": null
+      "csp": null,
+      "dangerousDisableAssetCspModification": false
     }
   },
   "bundle": {
@@ -30,6 +40,79 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "category": "Productivity",
+    "shortDescription": "A zen-mode writing editor with AI assistance",
+    "longDescription": "Zen Writer is a distraction-free writing environment with AI-powered features including ghost text suggestions, inline transformations, and document analysis.",
+    "copyright": "© 2024 Daniel Bodnar",
+    "licenseFile": "../LICENSE"
+  },
+  "plugins": {
+    "cli": {
+      "description": "Zen Writer - A distraction-free writing editor",
+      "longDescription": "A zen-mode writing editor with AI-powered ghost text suggestions, inline transformations, and document analysis.",
+      "beforeHelp": "",
+      "afterHelp": "Use --help for more information",
+      "args": [
+        {
+          "name": "file",
+          "index": 1,
+          "takesValue": true,
+          "required": false,
+          "short": "f",
+          "long": "file",
+          "description": "Open a specific document file"
+        },
+        {
+          "name": "new",
+          "short": "n",
+          "long": "new",
+          "description": "Start with a new empty document"
+        },
+        {
+          "name": "zen",
+          "short": "z",
+          "long": "zen",
+          "description": "Start in zen mode (distraction-free)"
+        }
+      ],
+      "subcommands": {
+        "export": {
+          "description": "Export document to different formats",
+          "args": [
+            {
+              "name": "format",
+              "index": 1,
+              "takesValue": true,
+              "required": true,
+              "description": "Output format (md, html, txt, pdf)"
+            },
+            {
+              "name": "output",
+              "short": "o",
+              "long": "output",
+              "takesValue": true,
+              "description": "Output file path"
+            }
+          ]
+        }
+      }
+    },
+    "store": {
+      "path": "zen-writer-store.json"
+    },
+    "log": {
+      "maxFileSize": 10000000,
+      "rotation": {
+        "strategy": "KeepAll"
+      },
+      "timezone": "Local"
+    },
+    "notification": {
+      "all": true
+    },
+    "stronghold": {
+      "path": "zen-writer.stronghold"
+    }
   }
 }

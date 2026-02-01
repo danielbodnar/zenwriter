@@ -1,0 +1,28 @@
+{
+  "identifier": "desktop-capability",
+  "platforms": [
+    "macOS",
+    "windows",
+    "linux"
+  ],
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "cli:default",
+    "store:default",
+    "shell:default",
+    "upload:default",
+    "dialog:default",
+    "global-shortcut:default",
+    "fs:default",
+    "log:default",
+    "http:default",
+    "clipboard-manager:default",
+    "notification:default",
+    "stronghold:default",
+    "process:default",
+    "os:default",
+    "positioner:default"
+  ]
+}

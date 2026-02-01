@@ -75,15 +75,12 @@ pub struct AnalysisResponse {
 // ============================================================================
 
 fn get_documents_dir(app: &AppHandle) -> Result<PathBuf, ZenWriterError> {
-    let app_data_dir = app
-        .path()
-        .app_data_dir()
-        .map_err(|e| {
-            ZenWriterError::Io(std::io::Error::new(
-                std::io::ErrorKind::NotFound,
-                e.to_string(),
-            ))
-        })?;
+    let app_data_dir = app.path().app_data_dir().map_err(|e| {
+        ZenWriterError::Io(std::io::Error::new(
+            std::io::ErrorKind::NotFound,
+            e.to_string(),
+        ))
+    })?;
 
     let docs_dir = app_data_dir.join("documents");
 
@@ -388,10 +385,98 @@ async fn delete_document(app: AppHandle, id: String) -> Result<bool, ZenWriterEr
 // Tauri App Entry Point
 // ============================================================================
 
+/// Derive a key from the password for Stronghold encryption
+fn derive_stronghold_key(password: &str) -> Vec<u8> {
+    use std::hash::{Hash, Hasher};
+    let mut hasher = std::collections::hash_map::DefaultHasher::new();
+    password.hash(&mut hasher);
+    let hash = hasher.finish();
+    
+    // Simple key derivation - in production use argon2 or similar
+    let mut key = vec![0u8; 32];
+    let hash_bytes = hash.to_le_bytes();
+    for (i, chunk) in key.chunks_mut(8).enumerate() {
+        let offset = i * 8;
+        for (j, byte) in chunk.iter_mut().enumerate() {
+            *byte = hash_bytes[(offset + j) % 8];
+        }
+    }
+    key
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let mut builder = tauri::Builder::default();
+
+    // Add devtools in debug mode
+    #[cfg(debug_assertions)]
+    {
+        builder = builder.plugin(tauri_plugin_devtools::init());
+    }
+
+    // Core plugins
+    builder = builder
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_shell::init())
+        .plugin(tauri_plugin_process::init())
+        .plugin(tauri_plugin_os::init());
+    
+    // Storage plugins
+    builder = builder
+        .plugin(tauri_plugin_fs::init())
+        .plugin(tauri_plugin_store::Builder::new().build())
+        .plugin(
+            tauri_plugin_stronghold::Builder::new(|password| {
+                derive_stronghold_key(password)
+            })
+            .build(),
+        )
+        .plugin(tauri_plugin_persisted_scope::init());
+    
+    // UI plugins
+    builder = builder
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_notification::init())
+        .plugin(tauri_plugin_clipboard_manager::init());
+    
+    // Desktop-only plugins
+    #[cfg(desktop)]
+    {
+        builder = builder
+            .plugin(tauri_plugin_cli::init())
+            .plugin(tauri_plugin_global_shortcut::Builder::new().build())
+            .plugin(tauri_plugin_positioner::init());
+    }
+    
+    // Network plugins
+    builder = builder
+        .plugin(tauri_plugin_http::init())
+        .plugin(tauri_plugin_upload::init());
+    
+    // Logging
+    builder = builder.plugin(
+        tauri_plugin_log::Builder::new()
+            .level(log::LevelFilter::Info)
+            .build(),
+    );
+    
+    // Setup handler and run
+    builder
+        .setup(|app| {
+            #[cfg(desktop)]
+            {
+                // Position window at center on startup
+                use tauri_plugin_positioner::{Position, WindowExt};
+                if let Some(window) = app.get_webview_window("main") {
+                    let _ = window.move_window(Position::Center);
+                }
+            }
+            
+            // Log app start
+            log::info!("Zen Writer started successfully");
+            
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             complete_text,
             transform_text,

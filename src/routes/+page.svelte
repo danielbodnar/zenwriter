@@ -259,17 +259,20 @@
         <!-- Save button -->
         <Tooltip>
           <TooltipTrigger>
-            <Button
-              variant="ghost"
-              size="sm"
-              class="h-8 w-8 p-0"
-              onclick={handleSave}
-              disabled={!isDirty || saveStatus === "saving"}
-            >
-              <Save
-                class="h-4 w-4 {isDirty ? 'text-primary' : 'text-muted-foreground'}"
-              />
-            </Button>
+            {#snippet child({ props })}
+              <Button
+                {...props}
+                variant="ghost"
+                size="sm"
+                class="h-8 w-8 p-0"
+                onclick={handleSave}
+                disabled={!isDirty || saveStatus === "saving"}
+              >
+                <Save
+                  class="h-4 w-4 {isDirty ? 'text-primary' : 'text-muted-foreground'}"
+                />
+              </Button>
+            {/snippet}
           </TooltipTrigger>
           <TooltipContent>
             <p>Save <kbd class="ml-1 text-xs opacity-60">Cmd+S</kbd></p>
@@ -278,14 +281,17 @@
 
         <Tooltip>
           <TooltipTrigger>
-            <Button
-              variant="ghost"
-              size="sm"
-              class="h-8 w-8 p-0"
-              onclick={toggleFocusMode}
-            >
-              <Focus class="h-4 w-4 {focusMode ? 'text-primary' : ''}" />
-            </Button>
+            {#snippet child({ props })}
+              <Button
+                {...props}
+                variant="ghost"
+                size="sm"
+                class="h-8 w-8 p-0"
+                onclick={toggleFocusMode}
+              >
+                <Focus class="h-4 w-4 {focusMode ? 'text-primary' : ''}" />
+              </Button>
+            {/snippet}
           </TooltipTrigger>
           <TooltipContent>
             <p>Focus Mode</p>
@@ -294,14 +300,17 @@
 
         <Tooltip>
           <TooltipTrigger>
-            <Button
-              variant="ghost"
-              size="sm"
-              class="h-8 w-8 p-0"
-              onclick={toggleZenMode}
-            >
-              <Maximize2 class="h-4 w-4 {zenMode ? 'text-primary' : ''}" />
-            </Button>
+            {#snippet child({ props })}
+              <Button
+                {...props}
+                variant="ghost"
+                size="sm"
+                class="h-8 w-8 p-0"
+                onclick={toggleZenMode}
+              >
+                <Maximize2 class="h-4 w-4 {zenMode ? 'text-primary' : ''}" />
+              </Button>
+            {/snippet}
           </TooltipTrigger>
           <TooltipContent>
             <p>Zen Mode <kbd class="ml-1 text-xs opacity-60">Cmd+.</kbd></p>
@@ -310,14 +319,17 @@
 
         <Tooltip>
           <TooltipTrigger>
-            <Button
-              variant="ghost"
-              size="sm"
-              class="h-8 w-8 p-0"
-              onclick={() => showShortcuts = true}
-            >
-              <Keyboard class="h-4 w-4" />
-            </Button>
+            {#snippet child({ props })}
+              <Button
+                {...props}
+                variant="ghost"
+                size="sm"
+                class="h-8 w-8 p-0"
+                onclick={() => showShortcuts = true}
+              >
+                <Keyboard class="h-4 w-4" />
+              </Button>
+            {/snippet}
           </TooltipTrigger>
           <TooltipContent>
             <p>Shortcuts <kbd class="ml-1 text-xs opacity-60">?</kbd></p>
@@ -326,18 +338,21 @@
 
         <Tooltip>
           <TooltipTrigger>
-            <Button
-              variant="ghost"
-              size="sm"
-              class="h-8 w-8 p-0"
-              onclick={toggleSidebar}
-            >
-              {#if sidebarOpen}
-                <PanelRightClose class="h-4 w-4" />
-              {:else}
-                <PanelRightOpen class="h-4 w-4" />
-              {/if}
-            </Button>
+            {#snippet child({ props })}
+              <Button
+                {...props}
+                variant="ghost"
+                size="sm"
+                class="h-8 w-8 p-0"
+                onclick={toggleSidebar}
+              >
+                {#if sidebarOpen}
+                  <PanelRightClose class="h-4 w-4" />
+                {:else}
+                  <PanelRightOpen class="h-4 w-4" />
+                {/if}
+              </Button>
+            {/snippet}
           </TooltipTrigger>
           <TooltipContent>
             <p>AI Assistant <kbd class="ml-1 text-xs opacity-60">Cmd+\</kbd></p>
